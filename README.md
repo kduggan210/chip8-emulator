@@ -129,3 +129,5 @@ CMakeLists.txt    Build configuration
 - Timendus, CHIP-8 test suite: https://github.com/Timendus/chip8-test-suite
 - John Earnest, Octo: https://github.com/JohnEarnest/Octo
 - SDL2 documentation: https://wiki.libsdl.org/SDL2/FrontPage
+
+The source code is MIT licensed. The ROMs in roms/ are by their original authors and keep their own licenses (see Included ROMs).
