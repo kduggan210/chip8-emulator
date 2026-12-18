@@ -6,6 +6,8 @@ keyboard input and sound.
 
 Built as a course project exploring virtual machines, interpretation, and low-level memory management.
 
+![Br8kout running in the emulator](docs/demo.gif)
+
 ## Features
 
 - All 34 standard CHIP-8 instructions
@@ -23,6 +25,17 @@ Download the zip from the Releases page, unzip it, open PowerShell in the extrac
 ```
 
 The required DLLs are included, so nothing needs to be installed.
+
+## Building from source
+
+Requires CMake 3.21+, Ninja, a C++17 compiler (MinGW-w64 GCC) and SDL2.
+
+```
+cmake -S . -B build -G Ninja
+cmake --build build
+```
+
+On Windows, the build copies the SDL2 DLL next to `build\chip8.exe` automatically.
 
 ## Usage
 
@@ -82,6 +95,14 @@ A 0 B F            Z X C V
 | Quirks test (CHIP-8 profile) | All 6 rows match |
 | Beep test | Pass (holding C plays the tone; releasing it stops) |
 
+<table>
+  <tr>
+    <td><img src="report/corax_final.png" width="260"><br>Corax+ opcode test</td>
+    <td><img src="report/flags_final.png" width="260"><br>Flags test</td>
+    <td><img src="report/display_wait_fixed.png" width="260"><br>Quirks test</td>
+  </tr>
+</table>
+
 ## Known limitations
 
 - Quirks are fixed to original CHIP-8 behavior, apart from the display wait toggle.
@@ -96,6 +117,8 @@ src/chip8.cpp     ROM loading, fetch-decode-execute, and all 34 instructions
 src/main.cpp      SDL2 window, input, sound, timing loop, and argument parsing
 roms/games/       Playable games
 roms/tests/       Test suite ROMs and fault-handling test ROMs
+docs/             README demo GIF
+report/           Test ROM screenshots
 CMakeLists.txt    Build configuration
 ```
 
